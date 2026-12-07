@@ -131,6 +131,61 @@ const quickstart = {
     </script>
   </head>
   <body data-build-tag={FALLBACK_TAG}>
+    <!-- ★ Task493：Prisma 2 入口条 —— 一代已停止维护公告 + 二代直达。
+         仅新增 p2- 前缀的独立元素与 class（下方 style 块为全新追加），
+         不改动、不覆盖、不删除任何既有元素、样式与配色。 -->
+    <style>
+      /* —— Task493：p2- 独立样式（全新追加，未触碰任何既有规则） —— */
+      .p2-banner {
+        position: relative;
+        z-index: 1;
+        max-width: 1080px;
+        margin: 16px auto 0;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        border-radius: 18px;
+        border: 1px solid rgba(155, 232, 216, 0.30);
+        background: linear-gradient(90deg, rgba(124, 156, 255, 0.14), rgba(155, 232, 216, 0.10));
+        color: #f4f6ff;
+        text-decoration: none;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      .p2-banner:hover { border-color: rgba(155, 232, 216, 0.55); }
+      .p2-badge {
+        flex: none;
+        padding: 2px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(155, 232, 216, 0.45);
+        background: rgba(155, 232, 216, 0.14);
+        color: #9be8d8;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .p2-msg { min-width: 0; flex: 1 1 320px; }
+      .p2-go { flex: none; font-weight: 600; color: #9be8d8; white-space: nowrap; }
+      @media (max-width: 560px) {
+        .p2-banner { font-size: 13px; padding: 10px 14px; }
+      }
+    </style>
+    <a
+      class="p2-banner"
+      href="https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2/releases"
+      target="_blank"
+      rel="noopener"
+    >
+      <span class="p2-badge">NEW</span>
+      <span class="p2-msg">
+        <span class="lang-zh">🚀 Prisma 2 现已发布 —— 全新 Material Design 3 界面 · 渲染器仓库 · 插件系统（一代已停止维护）</span>
+        <span class="lang-en">🚀 Prisma 2 is here — brand-new Material Design 3 UI · renderer repo · plugin system (Gen 1 is no longer maintained)</span>
+      </span>
+      <span class="p2-go"><span class="lang-zh">前往下载 →</span><span class="lang-en">Get Prisma 2 →</span></span>
+    </a>
     <div class="aurora"></div>
     <div class="grain"></div>
 
