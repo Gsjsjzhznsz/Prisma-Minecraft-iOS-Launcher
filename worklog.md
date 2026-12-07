@@ -4500,3 +4500,7 @@ Stage Summary:
 - Radiance 光追调试观测面就位：latestlog 直接可读 [MVK-RT] 前缀行（能力门禁/AS 生命周期/管线编译/派发编码/CPU 性能汇总九类），无需改任何 Java/native 代码
 - 装机锚点：①latestlog 出现 [MVK-RT][CAPS]（requested/available/appleGPUFamily/argumentBuffersTier/mslVersion/simulator 一行）②Radiance 会话中 [MVK-RT][AS-BUILD]/[MVK-RT][TRACE] 持续滚动（含 cpuMs）③退会话时 [MVK-RT][PERF] Ray-tracing CPU performance summary 四行汇总 ④Vulkan 渲染器无回归（vk_bridge 配置加载日志不变）
 - 【CI 闭环】run#979/#980 双亡取证：macos-15 池三连 15 分钟排队即取消（41419469354 原始+rerun attempt2 / 41423892072 workflow_dispatch，job 0 步骤从未开跑；同窗口 fork macos-latest 8 作业全绿 = 池特定故障），r1 切 runs-on macos-latest（58e4ff9，CRLF 字节级单行手术，独立可撤销）→ run 41426119254（#981）一轮终绿（10:07→10:14 零热修）；产物在架：ipa 232,799,270B / tipa 232,799,953B / dSYM 6,956,988B；IPA 终验 = 包内 Frameworks/libMoltenVK.dylib 3,953,408B（strip -x 后，5,255,472→3,953,404 与 Task332 同形态）[MVK-RT] 19 串/十标签/配置开关/MVK 配置 API 双符号/RT 七符号族/1.4.3 全实锚
+
+### Task494 代 CI 闭环补记（2026-12-07 · 零改码复清）
+- 9e354187 / 96c589a5 / fe062438（v7.0 停维护公告 + 下载锁定 6.5.5 + Prisma 2 入口条主链改指二代宣传站，纯 docs 面）三连 Development build 取消取证：run 47780288478 / 47806173860 / 47830369422 同款 ~15-16 分钟取消且 steps 全零（job 146497330715 / 146584565368 / 146667345509 started→cancelled 无一步开跑 = macos-latest 池供给抖动，Task333 病灶复现；同窗口二代仓 macos-15 正常出包 = 非账号级限额）；website.yml 三连绿（Pages 部署不受扰，入口条/锁定文案已上线）。
+- 处置：runs-on 不再切（Task333 判例保持 macos-latest），47830369422 rerun → attempt 2（job 146685387866）14:03:43 起跑 14:25:47 一轮终绿（Build for ios + ipa/tipa/dSYM 产物在架）= 瞬态供给故障重试即清，零改码；后续再遇同款签名（零步骤 15 分钟取消）优先 rerun 一次再考虑动 runner 标签。
