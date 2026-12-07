@@ -170,13 +170,26 @@ const quickstart = {
       }
       .p2-msg { min-width: 0; flex: 1 1 320px; }
       .p2-go { flex: none; font-weight: 600; color: #9be8d8; white-space: nowrap; }
+      /* Task494：次级小链接（GitHub 发行页）。HTML 不允许 <a> 嵌套 <a>
+         （浏览器 adoption agency 会提前闭合外层 banner 锚点、打碎 flex 布局），
+         故用 span[role=link] + 内联 JS，无新依赖，复用现有设计色。 */
+      .p2-banner-sub {
+        flex: none;
+        font-size: 12px;
+        color: rgba(244, 246, 255, 0.72);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .p2-banner-sub:hover { color: #9be8d8; }
       @media (max-width: 560px) {
         .p2-banner { font-size: 13px; padding: 10px 14px; }
       }
     </style>
     <a
       class="p2-banner"
-      href="https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2/releases"
+      href="https://gsjsjzhznsz.github.io/Prisma-Minecraft-iOS-Launcher2/"
       target="_blank"
       rel="noopener"
     >
@@ -185,7 +198,17 @@ const quickstart = {
         <span class="lang-zh">🚀 Prisma 2 现已发布 —— 全新 Material Design 3 界面 · 渲染器仓库 · 插件系统（一代已停止维护）</span>
         <span class="lang-en">🚀 Prisma 2 is here — brand-new Material Design 3 UI · renderer repo · plugin system (Gen 1 is no longer maintained)</span>
       </span>
-      <span class="p2-go"><span class="lang-zh">前往下载 →</span><span class="lang-en">Get Prisma 2 →</span></span>
+      <span class="p2-go"><span class="lang-zh">前往二代宣传站 →</span><span class="lang-en">Open Prisma 2 site →</span></span>
+      <span
+        class="p2-banner-sub"
+        role="link"
+        tabindex="0"
+        onclick="event.preventDefault();window.open('https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2/releases','_blank','noopener')"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.open('https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2/releases','_blank','noopener')}"
+      >
+        <span class="lang-zh">GitHub 发行页</span>
+        <span class="lang-en">GitHub Releases</span>
+      </span>
     </a>
     <div class="aurora"></div>
     <div class="grain"></div>
