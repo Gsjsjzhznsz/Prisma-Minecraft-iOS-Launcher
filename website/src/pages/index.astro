@@ -2,30 +2,31 @@
 // Prisma 启动器介绍站 v2 —— Task261：①中英双语（client 端 lang 切换，
 // localStorage 持久化 + head 内联预应用防 FOUC）②交流社区 + 捐赠区块
 // （渠道取自 README 单一事实源：QQ 群 / Discord / 爱发电 / 微信赞赏码）
-// ③下载区自动识别最新版（GitHub Releases API + 1h 本地缓存 + 构建期
-// 兜底常量）+ 国内 gh 加速源前缀组 + GitHub 发行版直达。
+// ③下载区锁定 v6.5.5（★ Task493：v7.0 为「终版/停维护」公告发行版、无
+// 安装资产，GitHub Latest 已解析到它 —— 自动识别只会产出死链；latest
+// 识别链路（client API 轮询 + 构建期 PUBLIC_LATEST_TAG 注入）整体退役，
+// 改为固定 v6.5.5 直链 + 双语固定版说明；新功能一律指向顶部 Prisma 2
+// 入口条）+ 国内 gh 加速源前缀组 + GitHub 发行版直达。
 // 公告数据：构建期 scripts/sync-announcements.mjs 从仓库 main 同步。
-// ★ Task291 发行版版本检测根修：构建期兜底常量不再手写——website.yml
-// 在 npm build 前用 GITHUB_TOKEN 服务端探测最新“非预发布”发行版注入
-// PUBLIC_LATEST_TAG（工作流另加 schedule 每日刷新），探测失败回落
-// 静态 v6.5.0。旧静态值 v6.5.5 是预发布 Beta（GitHub Latest 实际是
-// v6.5.0），国内 API 不可达时页面把 Beta 当正式版展示 = 版本检查
-// 问题直接来源。
+// （历史：Task261 曾做 client 端 latest 自动识别 + 1h localStorage 缓存；
+// Task291 曾做构建期兜底常量 + website.yml 服务端探测注入 —— 均随 7.0
+// 停维护公告一同退役，页面不再读取该环境变量。）
 import '../styles/global.css';
 import announcements from '../data/announcements.json';
 
 const REPO = 'https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher';
-const ame291EnvTag = (import.meta.env.PUBLIC_LATEST_TAG || '').trim();
-const ame291TagOk = /^v?\d+(\.\d+)*(-[A-Za-z0-9.]+)?$/.test(ame291EnvTag);
-const FALLBACK_TAG = ame291TagOk
-  ? (ame291EnvTag.charAt(0) === 'v' ? ame291EnvTag : 'v' + ame291EnvTag)
-  : 'v6.5.0';
+// ★ Task493 下载区锁定：固定 v6.5.5 正式版（含 ipa + tipa 双资产）。
+// 不再读取 PUBLIC_LATEST_TAG —— GitHub Latest 现解析到无资产的 v7.0
+// 公告版，任何动态注入都会把下载区变成死链。
+const FALLBACK_TAG = 'v6.5.5';
 const FALLBACK_TAG_SHORT = FALLBACK_TAG.replace(/^v/, '');
 const releaseUrl = (tag) => `${REPO}/releases/tag/${tag}`;
 const assetUrl = (tag, name) => `${REPO}/releases/download/${tag}/${name}`;
 const IPA = (tag) => assetUrl(tag, `com.prisma-devs.prisma-${tag.replace(/^v/, '')}-ios.ipa`);
 const TIPA = (tag) => assetUrl(tag, `com.prisma-devs.prisma-${tag.replace(/^v/, '')}-ios-trollstore.tipa`);
-const LEGACY_AIR = assetUrl(FALLBACK_TAG, 'com.air-devs.air-legacy-EXPORT-ONLY.ipa');
+// air 旧包名「仅导出数据」资产只存在于 v6.5.0 发行版（v6.5.5 仅含
+// ipa / tipa 双资产），固定指向 v6.5.0。
+const LEGACY_AIR = assetUrl('v6.5.0', 'com.air-devs.air-legacy-EXPORT-ONLY.ipa');
 const DONATE_WECHAT = `${REPO}/raw/main/donate.png`;
 const AFDIAN = 'https://afdian.com/a/yiqiu4178';
 const DISCORD = 'https://discord.gg/HqcmswrEy';
@@ -130,7 +131,7 @@ const quickstart = {
       } catch (e) {}
     </script>
   </head>
-  <body data-build-tag={FALLBACK_TAG}>
+  <body>
     <!-- ★ Task493：Prisma 2 入口条 —— 一代已停止维护公告 + 二代直达。
          仅新增 p2- 前缀的独立元素与 class（下方 style 块为全新追加），
          不改动、不覆盖、不删除任何既有元素、样式与配色。 -->
@@ -405,13 +406,13 @@ const quickstart = {
       </div>
     </section>
 
-    <!-- ★ Task261 ⑩：下载区 —— 自动识别最新版 + 国内加速源 + GitHub 发行版直达 -->
+    <!-- ★ Task261 ⑩：下载区 —— 固定 v6.5.5（Task493：latest 自动识别退役，见文件头注释）+ 国内加速源 + GitHub 发行版直达 -->
     <section id="download" class="wrap">
       <div class="glass dl-card">
         <h2 class="sec"><span class="lang-zh">下载 Prisma</span><span class="lang-en">Download Prisma</span></h2>
         <p class="sec-sub">
-          <span class="lang-zh">当前展示：<b id="dl-tag">{FALLBACK_TAG}</b>（页面自动识别最新正式版，识别失败时回退此构建期版本）</span>
-          <span class="lang-en">Showing: <b id="dl-tag-en">{FALLBACK_TAG}</b> (auto-detected latest stable release; falls back to this build-time version offline)</span>
+          <span class="lang-zh">当前提供：<b id="dl-tag">{FALLBACK_TAG}</b>（固定下载版；7.0 为终版停维护公告，不含安装包。新功能请使用 Prisma 2）</span>
+          <span class="lang-en">Showing: <b id="dl-tag-en">{FALLBACK_TAG}</b> (fixed download version; 7.0 is the final maintenance-ended notice release without installers. For new versions use Prisma 2)</span>
         </p>
         <div class="row">
           <a class="btn primary" id="dl-ipa-btn" href={IPA(FALLBACK_TAG)}>⬇ <span class="lang-zh">IPA（AltStore / SideStore / 爱思）</span><span class="lang-en">IPA (AltStore / SideStore / i4)</span></a>
@@ -493,77 +494,6 @@ const quickstart = {
         render();
       })();
 
-      // ★ Task261 ⑩：自动识别最新发行版（GitHub Releases API；1h localStorage
-      // 缓存；失败静默回退构建期版本 —— 国内网络无代理时 API 常不可达，
-      // 页面主体此时仍展示构建期版本与加速源链接，零阻断）。
-      // ★ Task291 版本检测链路加固：
-      //   ① API 挂了不再丢自己的缓存——过期缓存照样上（老版本也比错版本强），
-      //      只有连缓存都没有才停在构建期兜底标签；
-      //   ② 显式校验 prerelease/draft（/releases/latest 理论上已排除，双保险）；
-      //   ③ 403/429（限流）与网络错误同路处理，不重试轰炸；
-      //   ④ 导航 CTA 与 hero 徽章版本文案随检测结果一并更新（旧版只更新
-      //      dl-tag，检测成功后导航还写着旧版本号）。
-      (function () {
-        var REPO_API = 'https://api.github.com/repos/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher/releases/latest';
-        var KEY = 'prisma-latest-release';
-        var TAG_RE = /^v?\d+(\.\d+)*(-\S+)?$/;
-        var BUILD_TAG = (document.body && document.body.getAttribute('data-build-tag')) || 'v6.5.0';
-        function tag(v) { return v && typeof v === 'string' && TAG_RE.test(v) ? (v.charAt(0) === 'v' ? v : 'v' + v) : null; }
-        function ipa(t) { return 'https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher/releases/download/' + t + '/com.prisma-devs.prisma-' + t.slice(1) + '-ios.ipa'; }
-        function tipa(t) { return 'https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher/releases/download/' + t + '/com.prisma-devs.prisma-' + t.slice(1) + '-ios-trollstore.tipa'; }
-        function rel(t) { return 'https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher/releases/tag/' + t; }
-        function setText(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
-        function apply(t) {
-          setText('dl-tag', t);
-          setText('dl-tag-en', t);
-          setText('nav-cta-zh', '下载 ' + t.slice(1));
-          setText('nav-cta-en', 'Download ' + t.slice(1));
-          var chipZh = document.querySelector('.hero .chip .lang-zh');
-          var chipEn = document.querySelector('.hero .chip .lang-en');
-          if (chipZh) chipZh.textContent = t + ' 正式版 · 包名迁移至 com.prisma-devs.prisma';
-          if (chipEn) chipEn.textContent = t + ' stable · bundle id moved to com.prisma-devs.prisma';
-          var map = { 'hero-ipa-btn': ipa(t), 'hero-tipa-btn': tipa(t), 'hero-release-btn': rel(t),
-                      'dl-ipa-btn': ipa(t), 'dl-tipa-btn': tipa(t), 'dl-release-btn': rel(t) };
-          Object.keys(map).forEach(function (id) {
-            var el = document.getElementById(id); if (el) el.href = map[id];
-          });
-          var row = document.getElementById('mirror-row');
-          if (row) {
-            row.querySelectorAll('[data-mirror]').forEach(function (chip) {
-              var asset = chip.getAttribute('data-mirror-asset') === 'tipa' ? tipa(t) : ipa(t);
-              chip.href = chip.getAttribute('data-mirror') + asset;
-            });
-          }
-        }
-        function readCache() {
-          try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
-        }
-        // 回退链：过期缓存 → 构建期兜底标签（静态链接本就指向它，此处仅对齐文案）
-        function fallbackAfterFailure() {
-          var cached = readCache();
-          var stale = cached && tag(cached.tag);
-          if (stale) { apply(stale); return; }
-          apply(BUILD_TAG);
-        }
-        var cached = readCache();
-        if (cached && cached.ts && (Date.now() - cached.ts < 3600 * 1000) && tag(cached.tag)) {
-          apply(tag(cached.tag));
-          return;
-        }
-        fetch(REPO_API, { headers: { Accept: 'application/vnd.github+json' } })
-          .then(function (r) {
-            // 403/429 = 限流（共享出口 IP 常态）：走回退链，不打重试
-            if (r.status === 403 || r.status === 429) return null;
-            return r.ok ? r.json() : null;
-          })
-          .then(function (j) {
-            var t = j && !j.draft && !j.prerelease && tag(j.tag_name);
-            if (!t) { fallbackAfterFailure(); return; }
-            try { localStorage.setItem(KEY, JSON.stringify({ ts: Date.now(), tag: t })); } catch (e) {}
-            apply(t);
-          })
-          .catch(fallbackAfterFailure);
-      })();
     </script>
   </body>
 </html>
