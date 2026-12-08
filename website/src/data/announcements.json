@@ -1,6 +1,18 @@
 {
   "announcements": [
     {
+      "id": "prisma2-1-0-official-2026-12-09",
+      "title": "Prisma 2 1.0 正式版发布 —— 一代用户请迁移二代",
+      "date": "2026-12-09",
+      "summary": "二代 Prisma 2 迎来首个正式版 1.0：全新 MD3 界面、渲染器仓库在线安装（MobileGlues/Zink）、版本隔离默认开启、UI 三探针自愈网、匿名信息收集（默认开启可随时关闭）。一代已停止维护，请尽快迁移。",
+      "content": "## Prisma 2 1.0 正式版发布\n\n二代 **Prisma 2** 迎来首个正式版 **1.0**！一代（6.x / 7.0）已停止维护，所有新功能与新修复都在二代：\n\n- 全新 Material Design 3 界面（主页 / 悬浮导航簇 / 现代主题动效）\n- 渲染器仓库在线一键安装 MobileGlues 2.0.x / Zink 26.x，内置 MobileGL 12 月版\n- FCL 风格版本隔离默认开启（模组/存档/配置落版本目录）\n- Iris/NeoForge 整合包崩溃根修（irisbridge agent）\n- UI 越界 / 遮挡 / 饿死三探针自愈网\n- 匿名信息收集（默认开启；欢迎完成页与 设置 → 通用 → 隐私与诊断 均可一键关闭）\n\n**迁移方式**：一代内使用 数据导出（设置 → 数据传输）→ 二代内导入。\n**下载**：https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2/releases\n\n---\n\n## Prisma 2 1.0 Official Release\n\nGen-2 **Prisma 2** reaches its first official version **1.0**! Gen-1 (6.x / 7.0) is no longer maintained - all new features and fixes live in gen-2:\n\n- Brand-new Material Design 3 UI\n- Online renderer repo (one-click MobileGlues 2.0.x / Zink 26.x), built-in MobileGL December build\n- FCL-style version isolation on by default\n- Iris/NeoForge modpack crash root fix (irisbridge agent)\n- UI overflow / covered / starved three-probe self-heal net\n- Anonymous data collection (on by default; toggle off on the welcome finish page or in Settings -> General -> Privacy & Diagnostics)\n\n**Migration**: use Data Export in gen-1 (Settings -> Data Transfer), then Import in gen-2.\n**Download**: https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2/releases\n",
+      "priority": "high",
+      "action_url": "https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2/releases",
+      "action_title": "前往 Prisma 2 下载 / Go to Prisma 2 releases",
+      "image_url": "",
+      "pin": true
+    },
+    {
       "id": "region-notice-and-download-speed-2026-10-20",
       "title": "服务地区声明：不对中国大陆地区用户开放 · 6.5.5 下载速度说明",
       "date": "2026-10-20",
@@ -35,17 +47,6 @@
       "action_title": "",
       "image_url": "",
       "pin": "False"
-    },
-    {
-      "id": "v5-1-0-release-2026-09-19",
-      "title": "v5.1.0 正式版发布",
-      "date": "2026-09-19",
-      "summary": "MobileGL FSR 放大、渲染后端单选项（默认 Vulkan）、第三方登录恢复、启动时自动检查更新。",
-      "content": "## v5.1.0 主要内容\n\n- **MobileGL FSR 放大**：MobileGL 后端接入 FSR1 EASU 空间放大，低分辨率渲染 + 放大输出，性能显著提升\n- **渲染后端单选项**：MobileGL 三后端（Vulkan / GLES / Mithril）合并为一个设置项，默认 Vulkan，显式选择优先\n- **第三方登录恢复**：内置 authlib-injector，过期令牌优雅降级，LittleSkin 等外置登录站可用\n- **自动更新检查**：启动器启动时静默检查新版本，有更新时以卡片提醒\n- **子面板新拟物化**：全部二级面板统一新拟物设计\n\n---\n\nv5.1.0 shipped MobileGL FSR upscaling, the unified renderer-backend option (Vulkan default), restored third-party login with a bundled authlib-injector, silent auto update checks, and neumorphic sub-panels.",
-      "priority": "normal",
-      "action_url": "https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher/releases/tag/v5.1.0",
-      "action_title": "查看 v5.1.0",
-      "image_url": ""
     },
     {
       "id": "v5-1-2-preview-2026-09-20",
