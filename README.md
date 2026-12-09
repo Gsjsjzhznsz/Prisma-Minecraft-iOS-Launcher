@@ -6,6 +6,15 @@
 <p align="center"><b>一款面向国际用户（不对中国大陆地区开放）深度优化的 iOS Minecraft: Java Edition 启动器</b></p>
 <p align="center"><sub>派生自 <a href="https://github.com/herbrine8403/Amethyst-iOS-MyRemastered">Amethyst-iOS-MyRemastered</a></sub></p>
 
+> [!WARNING]
+> **🛑 本仓库（一代）已停止维护，功能冻结，仅保留存档。**
+> 新功能、修复与优化已全部转移至二代 **Prisma Ⅱ**（1.0 正式版已发布）：
+> **👉 <a href="https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2">Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2</a>**
+>
+> **This repository (Gen 1) is no longer maintained — feature-frozen, kept for archival.**
+> All new features and fixes have moved to Gen 2 **Prisma Ⅱ** (v1.0 official release is live):
+> **👉 <a href="https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2">Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2</a>**
+
 <div align="center">
   <img alt="构建状态" src="https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher/actions/workflows/development.yml/badge.svg?branch=main">
   <img alt="下载量" src="https://img.shields.io/github/downloads/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher/total?label=Downloads&style=flat">
